@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+    kubernetes-task:
+        container_name: kubernetes-task-container
+
+        build:
+            context: .
+            dockerfile: Dockerfile
+
+        image: kubernetes-task:v1
+
+        ports:
+            - "3000:80"
+
+        stdin_open: true
+        tty: true
+
+        restart: unless-stopped
