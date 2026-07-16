@@ -16,7 +16,7 @@ COPY . .
 
 # Run your Jest tests. 
 # If tests fail, the Docker build fails (perfect for CI/CD safety).
-RUN npm run test -- --watchAll=false --passWithNoTests
+RUN npm run test:ci
 
 # Accept build arguments to inject branch-specific variables (e.g. dev, staging, prod)
 ARG VITE_API_URL
@@ -28,6 +28,15 @@ RUN npm run build
 # ==========================================
 # STAGE 2: Production Web Server
 # ==========================================
+# Create the final production image using Nginx.
+#
+# Stage 1 builds and tests the application, producing the optimized
+# static files in the /app/dist directory.
+#
+# Stage 2 starts from a clean Nginx image and copies only those
+# production-ready files. This excludes Node.js, npm, source code,
+# tests, and development dependencies, resulting in a much smaller,
+# more secure, and production-ready Docker image.
 FROM nginx:alpine
 
 # Copy the static build output from Stage 1 to Nginx's public folder

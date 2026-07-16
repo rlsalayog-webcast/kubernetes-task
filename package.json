@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "jest",
+    "test:ci": "jest --ci --coverage --runInBand",
     "test:watch": "jest --watch"
   },
   "dependencies": {
