@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+    name: kub-task-service
+    namespace: kub-task-ns
+spec:
+    type: LoadBalancer
+    selector:
+        app: kub-task-ns
+    ports:
+        - protocol: TCP
+          port: 80
+          targetPort: 80

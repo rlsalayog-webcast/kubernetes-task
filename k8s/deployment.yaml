@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: kub-task-deployment
+    namespace: kub-task-ns
+    labels:
+        app: kub-task-ns
+spec:
+    replicas: 2
+    selector:
+        matchLabels:
+            app: kub-task-ns
+    template:
+        metadata:
+            labels:
+                app: kub-task-ns
+        spec:
+            containers:
+                - name: kub-task-container
+                  image: asia-southeast1-docker.pkg.dev/project-81ca3bbc-1b28-453e-9cc/kub-task-registry/kub-task-image:v1.0.0
+                  ports:
+                      - containerPort: 80
+                  envFrom:
+                      - configMapRef:
+                            name: kub-task-config
+                  resources:
+                      requests:
+                          memory: "256Mi"
+                          cpu: "250m"
+                      limits:
+                          memory: "512Mi"
+                          cpu: "500m"
